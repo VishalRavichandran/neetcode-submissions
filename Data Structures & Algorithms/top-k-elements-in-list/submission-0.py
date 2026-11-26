@@ -1,0 +1,20 @@
+class Solution:
+    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+        count={}
+        for num in nums:
+              count[num]=1+count.get(num,0)
+
+        buckets=[]
+
+        for _ in range(len(nums)+1):
+            buckets.append([])
+
+        for num,cnt in count.items():
+            buckets[cnt].append(num)
+
+        res=[]
+        for i in range(len(buckets)-1,0,-1):
+            for n in buckets[i]:
+                res.append(n)
+                if len(res)==k:
+                    return res
